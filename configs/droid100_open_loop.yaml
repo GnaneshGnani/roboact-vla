@@ -1,0 +1,78 @@
+data:
+  repo_id: lerobot/droid_100
+  cache_dir: data/hf_cache
+  snapshot_dir: data/droid_100_snapshot
+  processed_dir: data/processed
+  features_dir: data/features/clip_vit_base_patch32
+  frames_path: data/processed/frames.parquet
+  tasks_path: data/processed/tasks.json
+  splits_path: data/processed/splits.json
+  image_keys:
+    - observation.images.exterior_image_1_left
+    - observation.images.exterior_image_2_left
+    - observation.images.wrist_image_left
+  train_episode_start: 0
+  train_episode_end: 80
+  val_episode_start: 80
+  val_episode_end: 90
+  test_episode_start: 90
+  test_episode_end: 100
+  max_train_samples:
+  max_val_samples:
+  max_test_samples:
+  seed: 1337
+
+features:
+  clip_model_name: openai/clip-vit-base-patch32
+  feature_dim: 512
+  batch_size: 160
+  dtype: float16
+  image_size: 224
+  overwrite: false
+
+model:
+  feature_dim: 512
+  state_dim: 7
+  action_dim: 7
+  hidden_dim: 512
+  n_layer: 4
+  n_head: 8
+  dropout: 0.1
+  frames_per_sample: 4
+  frame_stride: 2
+  use_images: true
+  use_state: true
+  use_text: true
+  use_gripper_bce: true
+  gripper_loss_weight: 0.25
+
+training:
+  run_dir: artifacts/runs/droid100_open_loop
+  batch_size: 64
+  gradient_accumulation_steps: 1
+  max_steps: 1500
+  learning_rate: 0.0003
+  min_lr: 0.00003
+  warmup_steps: 100
+  weight_decay: 0.05
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_interval: 250
+  eval_batches: 64
+  checkpoint_interval: 250
+  keep_last_checkpoints: 3
+  num_workers: 0
+  pin_memory: true
+  dtype: bfloat16
+  compile: false
+  seed: 1337
+
+evaluation:
+  split: test
+  batch_size: 128
+  num_workers: 0
+  max_batches:
+  num_examples: 32
+  output_path: reports/droid100_test_eval.json
+  predictions_path: reports/droid100_test_predictions.jsonl

@@ -1,0 +1,12 @@
+av
+datasets
+huggingface_hub
+matplotlib
+numpy
+pandas
+pyarrow
+pyyaml
+torch
+torchvision
+tqdm
+transformers

@@ -1,0 +1,33 @@
+data:
+  max_train_samples: 512
+  max_val_samples: 256
+  max_test_samples: 256
+
+model:
+  hidden_dim: 256
+  n_layer: 2
+  n_head: 4
+  frames_per_sample: 2
+  frame_stride: 2
+  use_images: true
+  use_state: true
+  use_text: true
+
+training:
+  run_dir: artifacts/runs/droid100_smoke
+  batch_size: 32
+  gradient_accumulation_steps: 1
+  max_steps: 30
+  learning_rate: 0.0005
+  min_lr: 0.00005
+  warmup_steps: 5
+  eval_interval: 10
+  eval_batches: 4
+  checkpoint_interval: 15
+  keep_last_checkpoints: 2
+  num_workers: 0
+
+evaluation:
+  output_path: reports/droid100_smoke_eval.json
+  predictions_path: reports/droid100_smoke_predictions.jsonl
+  max_batches: 4

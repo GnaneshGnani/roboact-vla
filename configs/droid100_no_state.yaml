@@ -1,0 +1,12 @@
+model:
+  use_images: true
+  use_state: false
+  use_text: true
+
+training:
+  run_dir: artifacts/runs/droid100_no_state
+  max_steps: 1000
+
+evaluation:
+  output_path: reports/droid100_no_state_eval.json
+  predictions_path: reports/droid100_no_state_predictions.jsonl

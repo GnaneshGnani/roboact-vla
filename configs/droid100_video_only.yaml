@@ -1,0 +1,12 @@
+model:
+  use_images: true
+  use_state: false
+  use_text: false
+
+training:
+  run_dir: artifacts/runs/droid100_video_only
+  max_steps: 1000
+
+evaluation:
+  output_path: reports/droid100_video_only_eval.json
+  predictions_path: reports/droid100_video_only_predictions.jsonl
